@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HCaptcha Challenge</title>
+    <!-- Load hCaptcha API -->
+    <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f9f9f9;
+        }
+        .h-captcha {
+            width: 320px; /* Standard widget width */
+        }
+    </style>
+</head>
+<body>
+<div class="h-captcha"
+     data-sitekey="f02e225e-6d98-4880-8212-114c6116e558"
+     data-callback="onSuccess">
+</div>
+
+<script>
+    // Callback function triggered when CAPTCHA is solved
+    function onSuccess(token) {
+        // Call Android interface to notify LoginActivity
+        Android.onCaptchaSuccess();
+    }
+</script>
+</body>
+</html>
